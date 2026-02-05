@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Keterlambatan Siswa/i SMAN 1 Tarakan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #159895;
+            --accent: #57C5B6;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --info: #3498db;
+            --purple: #9b59b6;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3eff9 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 0;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 10px 30px rgba(26, 95, 122, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .school-brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .school-logo {
+            width: 85px;
+            height: 85px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .school-logo img {
+            width: 65px;
+            height: 65px;
+        }
+
+        .school-info h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .school-info p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            background: rgba(255,255,255,0.15);
+            padding: 18px 28px;
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 20px;
+            border-right: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* Innovation Dashboard */
+        .innovation-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            color: var(--primary);
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--accent);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title i {
+            color: var(--accent);
+            background: rgba(87, 197, 182, 0.15);
+            padding: 12px;
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e8f0fe;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(87, 197, 182, 0.2);
+        }
+
+        .time-display {
+            background: #f0f7ff;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 10px;
+            border: 1px dashed var(--accent);
+        }
+
+        .time-display strong {
+            color: var(--primary);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Button Styles */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(26, 95, 122, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26, 95, 122, 0.35);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #e67e22);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, var(--info), #2980b9);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload-btn {
+            background: linear-gradient(135deg, #f0f7ff, #e3eff9);
+            color: var(--primary);
+            padding: 16px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 2px dashed var(--accent);
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .file-upload-btn:hover {
+            background: linear-gradient(135deg, #e3eff9, #d0e6f7);
+            border-color: var(--primary);
+        }
+
+        /* Search Box */
+        .search-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            padding-left: 60px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            border: 2px solid #e8f0fe;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f0f4f8;
+            font-size: 1.05rem;
+        }
+
+        tr {
+            transition: background-color 0.3s;
+        }
+
+        tr:hover {
+            background-color: #f8fbfe;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        .badge-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .badge-info {
+            background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+            color: #0c5460;
+        }
+
+        /* Late Time Badge */
+        .late-badge {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-top: 5px;
+            box-shadow: 0 3px 10px rgba(238, 90, 36, 0.3);
+        }
+
+        /* Teacher Autocomplete */
+        .teacher-autocomplete {
+            position: relative;
+        }
+
+        .teacher-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid var(--accent);
+            border-radius: 0 0 12px 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .teacher-suggestion {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .teacher-suggestion:hover {
+            background-color: #f8fbfe;
+        }
+
+        .teacher-suggestion:last-child {
+            border-bottom: none;
+        }
+
+        /* Student Info Card */
+        .student-info-card {
+            background: linear-gradient(135deg, #f8fbfe, #e3eff9);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--primary);
+            display: none;
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(550px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        /* Innovation Cards */
+        .innovation-card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .innovation-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            background: rgba(26, 95, 122, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+
+        .innovation-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .innovation-content p {
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #f0f4f8;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            border-radius: 6px;
+            transition: width 1s ease;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-title {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--danger);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 35px 0;
+            margin-top: 60px;
+            color: var(--gray);
+            border-top: 1px solid #e8f0fe;
+            background: white;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .stat-item {
+                border-right: none;
+                padding: 10px;
+            }
+            
+            .school-brand {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .innovation-dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                min-width: 900px;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        /* Loading Animation */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* School Schedule Info */
+        .schedule-info {
+            background: linear-gradient(135deg, #e3eff9, #d0e6f7);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .schedule-info p {
+            margin: 5px 0;
+            color: var(--dark);
+        }
+
+        /* Report Modal Styles */
+        .report-preview {
+            background: #f8fbfe;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .report-section {
+            margin-bottom: 25px;
+        }
+
+        .report-section h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .report-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .report-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e6ef;
+        }
+
+        .report-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .report-summary {
+            background: linear-gradient(135deg, #e3eff9, #d0e6f7);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+        
+        /* Notification Styles */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+        
+        .notification {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideInRight 0.3s ease-out;
+            max-width: 400px;
+        }
+        
+        .notification-success {
+            background: var(--success);
+        }
+        
+        .notification-error {
+            background: var(--danger);
+        }
+        
+        .notification-warning {
+            background: var(--warning);
+        }
+        
+        .notification-info {
+            background: var(--info);
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="school-brand">
+                    <div class="school-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/id/thumb/6/67/Logo_Smansa_15_.png/250px-Logo_Smansa_15_.png" alt="Logo SMAN 1 Tarakan">
+                    </div>
+                    <div class="school-info">
+                        <h1>DATA KETERLAMBATAN SISWA/I</h1>
+                        <p>SMAN 1 TARAKAN - Bersih, Disiplin, Santun & Peduli</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="total-late">0</div>
+                        <div class="stat-label">Total Keterlambatan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="avg-late-minutes">0</div>
+                        <div class="stat-label">Rata-rata Telat (menit)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="improvement-rate">0%</div>
+                        <div class="stat-label">Perbaikan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard Inovasi untuk Guru -->
+        <div class="innovation-dashboard">
+            <!-- Card 1: Sistem Peringatan Dini -->
+            <div class="innovation-card">
+                <div class="innovation-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="innovation-content">
+                    <h3>Sistem Peringatan Dini</h3>
+                    <p>Deteksi siswa dengan pola keterlambatan berulang untuk intervensi lebih awal</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="early-warning-progress" style="width: 0%"></div>
+                    </div>
+                    <div id="early-warning-list"></div>
+                    <button class="btn btn-warning mt-20" onclick="generateEarlyWarnings()">
+                        <i class="fas fa-search"></i> Analisis Pola Keterlambatan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Analisis Penyebab -->
+            <div class="innovation-card">
+                <div class="innovation-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="innovation-content">
+                    <h3>Analisis Penyebab Keterlambatan</h3>
+                    <p>Identifikasi faktor utama penyebab keterlambatan untuk penanganan tepat</p>
+                    <div id="cause-analysis">
+                        <p class="mb-20">Belum ada data yang dianalisis</p>
+                    </div>
+                    <button class="btn btn-info" onclick="analyzeCauses()">
+                        <i class="fas fa-chart-bar"></i> Analisis Penyebab
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: Rekomendasi Intervensi -->
+            <div class="innovation-card">
+                <div class="innovation-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="innovation-content">
+                    <h3>Rekomendasi Intervensi</h3>
+                    <p>Program khusus berdasarkan tingkat keterlambatan masing-masing siswa</p>
+                    <div id="intervention-recommendations">
+                        <p>Klik tombol untuk mendapatkan rekomendasi</p>
+                    </div>
+                    <button class="btn btn-success mt-20" onclick="generateInterventions()">
+                        <i class="fas fa-lightbulb"></i> Rekomendasi Intervensi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistik Cepat -->
+        <div class="row mb-20">
+            <div class="card">
+                <div class="row">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2.8rem; color: var(--primary); font-weight: bold;" id="total-students">0</div>
+                        <div style="color: var(--dark); font-size: 1.1rem;">Siswa Terlambat</div>
+                    </div>
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2.8rem; color: var(--success); font-weight: bold;" id="improved-students">0</div>
+                        <div style="color: var(--dark); font-size: 1.1rem;">Siswa Membaik</div>
+                    </div>
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 2.8rem; color: var(--warning); font-weight: bold;" id="frequent-late">0</div>
+                        <div style="color: var(--dark); font-size: 1.1rem;">Sering Terlambat</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Form Input Data dengan Waktu Masuk Sekolah -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-edit"></i> Form Pendataan Keterlambatan</h2>
+                <form id="late-form">
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="student-name"><i class="fas fa-user"></i> Nama Siswa</label>
+                            <input type="text" id="student-name" placeholder="Masukkan nama lengkap siswa" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-class"><i class="fas fa-graduation-cap"></i> Kelas</label>
+                            <select id="student-class" required>
+                                <option value="">Pilih Kelas</option>
+                                <optgroup label="Kelas X">
+                                    <option value="XA">X A</option><option value="XB">X B</option><option value="XC">X C</option>
+                                    <option value="XD">X D</option><option value="XE">X E</option><option value="XF">X F</option>
+                                    <option value="XG">X G</option><option value="XH">X H</option><option value="XI">X I</option>
+                                    <option value="XJ">X J</option><option value="XK">X K</option><option value="XL">X L</option>
+                                </optgroup>
+                                <optgroup label="Kelas XI">
+                                    <option value="XIA">XI A</option><option value="XIB">XI B</option><option value="XIC">XI C</option>
+                                    <option value="XID">XI D</option><option value="XIE">XI E</option><option value="XIF">XI F</option>
+                                    <option value="XIG">XI G</option><option value="XIH">XI H</option><option value="XII">XI I</option>
+                                    <option value="XIJ">XI J</option><option value="XIK">XI K</option><option value="XIL">XI L</option>
+                                </optgroup>
+                                <optgroup label="Kelas XII">
+                                    <option value="XIIA">XII A</option><option value="XIIB">XII B</option><option value="XIIC">XII C</option>
+                                    <option value="XIID">XII D</option><option value="XIIE">XII E</option><option value="XIIF">XII F</option>
+                                    <option value="XIIG">XII G</option><option value="XIIH">XII H</option><option value="XIII">XII I</option>
+                                    <option value="XIIJ">XII J</option><option value="XIIK">XII K</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="late-date"><i class="fas fa-calendar"></i> Tanggal Keterlambatan</label>
+                            <input type="date" id="late-date" required>
+                        </div>
+                        <div class="form-group teacher-autocomplete">
+                            <label for="teacher"><i class="fas fa-chalkboard-teacher"></i> Nama Guru Piket</label>
+                            <input type="text" id="teacher" placeholder="Ketikkan nama guru piket..." required autocomplete="off">
+                            <div class="teacher-suggestions" id="teacher-suggestions">
+                                <!-- Suggestions akan muncul di sini -->
+                            </div>
+                            <small style="display: block; margin-top: 5px; color: var(--gray);">
+                                Contoh: Bu Sari, S.Pd. | Pak Budi, M.Pd. | Bu Rina, S.Pd.
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Waktu Masuk Sekolah dan Waktu Datang Siswa -->
+                    <div class="row">
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Waktu Masuk Sekolah</label>
+                            <input type="text" id="school-time" value="07:15" placeholder="HH:MM" required 
+                                   pattern="^(0[7-9]|1[0-9]|2[0-3]):[0-5][0-9]$" 
+                                   title="Format waktu: HH:MM (contoh: 07:15)">
+                            <div class="schedule-info">
+                                <p><i class="fas fa-info-circle"></i> <strong>Jadwal Masuk:</strong> 07:15 WITA</p>
+                                <p><strong>Batas Keterlambatan:</strong> 07:20 WITA</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-user-clock"></i> Waktu Datang Siswa</label>
+                            <input type="text" id="student-time" value="07:30" placeholder="HH:MM" required
+                                   pattern="^(0[7-9]|1[0-9]|2[0-3]):[0-5][0-9]$"
+                                   title="Format waktu: HH:MM (contoh: 07:30)">
+                            <div id="late-calc-result" class="time-display">
+                                <p>Siswa datang: <strong id="student-arrival-time">07:30</strong></p>
+                                <p>Keterlambatan: <strong id="calculated-late">0 menit</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason"><i class="fas fa-question-circle"></i> Alasan Keterlambatan</label>
+                        <select id="reason" required>
+                            <option value="">Pilih Alasan</option>
+                            <option value="Bangun kesiangan">Bangun kesiangan</option>
+                            <option value="Macet di jalan">Macet di jalan</option>
+                            <option value="Kendaraan rusak">Kendaraan rusak</option>
+                            <option value="Mengantar keluarga">Mengantar keluarga</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                        <textarea id="reason-detail" rows="2" placeholder="Detail alasan (jika diperlukan)" style="margin-top: 10px;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proof"><i class="fas fa-camera"></i> Bukti Keterlambatan (Opsional)</label>
+                        <div class="file-upload">
+                            <button type="button" class="file-upload-btn">
+                                <i class="fas fa-upload"></i> Unggah Foto/Screenshot
+                            </button>
+                            <input type="file" id="proof" accept="image/*" capture="environment">
+                        </div>
+                        <small id="file-name">Maksimal 5MB. Format: JPG, PNG</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Simpan Data Keterlambatan
+                    </button>
+                    <button type="button" class="btn btn-warning" id="reset-btn">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </form>
+            </div>
+
+            <!-- Daftar dan Analisis Data dengan Perhitungan Keterlambatan -->
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-list"></i> Daftar & Analisis Keterlambatan</h2>
+                
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search" class="search-input" placeholder="Cari nama siswa, kelas, atau guru piket...">
+                </div>
+
+                <div id="student-info" class="student-info-card">
+                    <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap;">
+                        <div>
+                            <h3 id="student-name-display" style="color: var(--primary); margin-bottom: 10px;"></h3>
+                            <p id="student-late-count" style="margin-bottom: 5px;"></p>
+                            <p id="student-trend" style="margin-bottom: 5px;"></p>
+                            <p id="student-recommendation"></p>
+                        </div>
+                        <button class="btn btn-purple" onclick="showStudentAnalysis()">
+                            <i class="fas fa-chart-line"></i> Analisis Detail
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="late-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Siswa</th>
+                                <th>Kelas</th>
+                                <th>Tanggal</th>
+                                <th>Guru Piket</th>
+                                <th>Waktu Masuk</th>
+                                <th>Waktu Datang</th>
+                                <th>Keterlambatan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    <div id="empty-message" style="text-align: center; padding: 50px; color: var(--gray);">
+                        <i class="fas fa-inbox" style="font-size: 3.5rem; margin-bottom: 20px; color: #e8f0fe;"></i>
+                        <h3 style="color: var(--gray); margin-bottom: 15px;">Belum ada data keterlambatan</h3>
+                        <p>Mulai catat keterlambatan siswa menggunakan form di samping</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button class="btn" id="export-btn">
+                        <i class="fas fa-file-export"></i> Ekspor Laporan
+                    </button>
+                    <button class="btn btn-info" id="generate-report">
+                        <i class="fas fa-chart-pie"></i> Buat Laporan Bulanan
+                    </button>
+                    <button class="btn btn-danger" id="clear-btn">
+                        <i class="fas fa-trash-alt"></i> Hapus Data Lama
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik dan Visualisasi -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3 class="card-title"><i class="fas fa-chart-bar"></i> Distribusi Waktu Keterlambatan</h3>
+                <canvas id="lateTimeChart" height="250"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3 class="card-title"><i class="fas fa-chart-pie"></i> Distribusi Alasan Keterlambatan</h3>
+                <canvas id="reasonChart" height="250"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3 class="card-title"><i class="fas fa-chart-line"></i> Tren Keterlambatan per Hari</h3>
+                <canvas id="dailyTrendChart" height="250"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3 class="card-title"><i class="fas fa-bell"></i> Rata-rata Keterlambatan per Kelas</h3>
+                <canvas id="classLateChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Detail Lengkap -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="modal-title">Analisis Detail Keterlambatan</h2>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Laporan -->
+    <div id="report-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeReportModal()">&times;</span>
+            <h2 class="modal-title">Laporan Bulanan Keterlambatan</h2>
+            <div id="report-content">
+                <!-- Preview laporan akan ditampilkan di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 style="color: var(--primary); margin-bottom: 10px;">SMAN 1 TARAKAN</h3>
+                    <p>Sistem Pendataan dan Analisis Keterlambatan Siswa</p>
+                    <p>Jl. Yos Sudarso No. 1, Tarakan, Kalimantan Utara</p>
+                </div>
+                <div>
+                    <p>&copy; 2023 | Versi 5.0 - Input Guru Bebas & Laporan Rapih</p>
+                    <p>Dikembangkan untuk meningkatkan efektivitas bimbingan siswa</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script>
+        // Data penyimpanan
+        let lateRecords = JSON.parse(localStorage.getItem('lateRecords')) || [];
+        let studentStats = JSON.parse(localStorage.getItem('studentStats')) || {};
+        let improvementData = JSON.parse(localStorage.getItem('improvementData')) || {};
+        let teacherList = JSON.parse(localStorage.getItem('teacherList')) || [
+            "Bu Sari, S.Pd.",
+            "Pak Budi, M.Pd.",
+            "Bu Rina, S.Pd.",
+            "Pak Agus, M.Pd.",
+            "Bu Dewi, S.Pd.",
+            "Pak Joko, M.Pd.",
+            "Bu Maya, S.Pd.",
+            "Pak Rudi, S.Pd."
+        ];
+
+        // Elemen DOM
+        const lateForm = document.getElementById('late-form');
+        const tableBody = document.getElementById('table-body');
+        const emptyMessage = document.getElementById('empty-message');
+        const searchInput = document.getElementById('search');
+        const studentInfo = document.getElementById('student-info');
+        const totalLateEl = document.getElementById('total-late');
+        const avgLateMinutesEl = document.getElementById('avg-late-minutes');
+        const improvementRateEl = document.getElementById('improvement-rate');
+        const totalStudentsEl = document.getElementById('total-students');
+        const improvedStudentsEl = document.getElementById('improved-students');
+        const frequentLateEl = document.getElementById('frequent-late');
+        
+        // Elemen untuk perhitungan waktu
+        const schoolTimeInput = document.getElementById('school-time');
+        const studentTimeInput = document.getElementById('student-time');
+        const studentArrivalTimeEl = document.getElementById('student-arrival-time');
+        const calculatedLateEl = document.getElementById('calculated-late');
+        
+        // Elemen untuk autocomplete guru
+        const teacherInput = document.getElementById('teacher');
+        const teacherSuggestions = document.getElementById('teacher-suggestions');
+
+        // Inisialisasi charts
+        let lateTimeChart, reasonChart, dailyTrendChart, classLateChart;
+
+        // Parse waktu dari string HH:MM
+        function parseTime(timeString) {
+            if (!timeString) return { hours: 0, minutes: 0 };
+            const [hours, minutes] = timeString.split(':').map(Number);
+            return { hours, minutes };
+        }
+
+        // Validasi format waktu
+        function isValidTime(timeString) {
+            if (!timeString) return false;
+            const pattern = /^(0[7-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
+            return pattern.test(timeString);
+        }
+
+        // Format waktu
+        function formatTime(hours, minutes) {
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+        }
+
+        // Hitung keterlambatan dalam menit dari string waktu
+        function calculateLateMinutes(schoolTimeStr, studentTimeStr) {
+            if (!isValidTime(schoolTimeStr) || !isValidTime(studentTimeStr)) {
+                return 0;
+            }
+            
+            const schoolTime = parseTime(schoolTimeStr);
+            const studentTime = parseTime(studentTimeStr);
+            
+            const schoolTotalMinutes = schoolTime.hours * 60 + schoolTime.minutes;
+            const studentTotalMinutes = studentTime.hours * 60 + studentTime.minutes;
+            
+            // Jika siswa datang sebelum waktu masuk, keterlambatan = 0
+            if (studentTotalMinutes <= schoolTotalMinutes) {
+                return 0;
+            }
+            
+            return studentTotalMinutes - schoolTotalMinutes;
+        }
+
+        // Format waktu keterlambatan
+        function formatLateTime(minutes) {
+            if (minutes === 0) return "Tepat waktu";
+            
+            const hours = Math.floor(minutes / 60);
+            const remainingMinutes = minutes % 60;
+            
+            if (hours > 0) {
+                return `${hours} jam ${remainingMinutes} menit`;
+            } else {
+                return `${remainingMinutes} menit`;
+            }
+        }
+
+        // Update tampilan perhitungan waktu real-time
+        function updateTimeCalculation() {
+            const schoolTimeStr = schoolTimeInput.value;
+            const studentTimeStr = studentTimeInput.value;
+            
+            // Validasi input
+            if (!isValidTime(schoolTimeStr) || !isValidTime(studentTimeStr)) {
+                calculatedLateEl.textContent = "Format waktu tidak valid";
+                calculatedLateEl.style.color = "var(--danger)";
+                return;
+            }
+            
+            const lateMinutes = calculateLateMinutes(schoolTimeStr, studentTimeStr);
+            
+            // Update display
+            studentArrivalTimeEl.textContent = studentTimeStr;
+            calculatedLateEl.textContent = formatLateTime(lateMinutes);
+            
+            // Warna berdasarkan tingkat keterlambatan
+            if (lateMinutes === 0) {
+                calculatedLateEl.style.color = "var(--success)";
+            } else if (lateMinutes <= 5) {
+                calculatedLateEl.style.color = "var(--warning)";
+            } else {
+                calculatedLateEl.style.color = "var(--danger)";
+            }
+        }
+
+        // Format tanggal
+        function formatDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return dateString;
+                return date.toLocaleDateString('id-ID', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        // Format tanggal lengkap
+        function formatFullDate(dateString) {
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) return dateString;
+                return date.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        // Hitung rata-rata keterlambatan
+        function calculateAverageLate() {
+            if (lateRecords.length === 0) return 0;
+            
+            let totalLateMinutes = 0;
+            let count = 0;
+            
+            lateRecords.forEach(record => {
+                if (record.lateMinutes > 0) {
+                    totalLateMinutes += record.lateMinutes;
+                    count++;
+                }
+            });
+            
+            return count > 0 ? Math.round(totalLateMinutes / count) : 0;
+        }
+
+        // Hitung tingkat perbaikan
+        function calculateImprovementRate() {
+            if (lateRecords.length < 10) return 0;
+            
+            const now = new Date();
+            const lastWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            const twoWeeksAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
+            
+            const thisWeekRecords = lateRecords.filter(r => {
+                try {
+                    const recordDate = new Date(r.date);
+                    return recordDate > lastWeek;
+                } catch (e) {
+                    return false;
+                }
+            });
+            
+            const lastWeekRecords = lateRecords.filter(r => {
+                try {
+                    const recordDate = new Date(r.date);
+                    return recordDate > twoWeeksAgo && recordDate <= lastWeek;
+                } catch (e) {
+                    return false;
+                }
+            });
+            
+            const thisWeekAvg = thisWeekRecords.length > 0 ? 
+                thisWeekRecords.reduce((sum, r) => sum + (r.lateMinutes || 0), 0) / thisWeekRecords.length : 0;
+            const lastWeekAvg = lastWeekRecords.length > 0 ? 
+                lastWeekRecords.reduce((sum, r) => sum + (r.lateMinutes || 0), 0) / lastWeekRecords.length : 0;
+            
+            if (lastWeekAvg === 0) return thisWeekAvg === 0 ? 100 : 0;
+            
+            const improvement = ((lastWeekAvg - thisWeekAvg) / lastWeekAvg) * 100;
+            return Math.max(-100, Math.min(100, Math.round(improvement)));
+        }
+
+        // Update semua statistik
+        function updateStatistics() {
+            // Total keterlambatan
+            totalLateEl.textContent = lateRecords.length;
+            
+            // Rata-rata keterlambatan
+            const avgLate = calculateAverageLate();
+            avgLateMinutesEl.textContent = avgLate;
+            
+            // Tingkat perbaikan
+            const improvementRate = calculateImprovementRate();
+            improvementRateEl.textContent = `${improvementRate}%`;
+            
+            // Total siswa terlambat
+            const uniqueStudents = new Set(lateRecords.map(r => `${r.name}-${r.class}`));
+            totalStudentsEl.textContent = uniqueStudents.size;
+            
+            // Siswa yang membaik
+            let improvedCount = 0;
+            Object.values(improvementData).forEach(data => {
+                if (data.improvement > 0) improvedCount++;
+            });
+            improvedStudentsEl.textContent = improvedCount;
+            
+            // Siswa yang sering terlambat (lebih dari 3 kali)
+            let frequentLateCount = 0;
+            Object.values(studentStats).forEach(stat => {
+                if (stat.count > 3) frequentLateCount++;
+            });
+            frequentLateEl.textContent = frequentLateCount;
+        }
+
+        // Simpan data
+        function saveData() {
+            localStorage.setItem('lateRecords', JSON.stringify(lateRecords));
+            localStorage.setItem('studentStats', JSON.stringify(studentStats));
+            localStorage.setItem('improvementData', JSON.stringify(improvementData));
+            localStorage.setItem('teacherList', JSON.stringify(teacherList));
+        }
+
+        // Tambah guru baru ke daftar jika belum ada
+        function addTeacherToSuggestions(teacherName) {
+            if (teacherName && teacherName.trim() && !teacherList.includes(teacherName)) {
+                teacherList.push(teacherName);
+                saveData();
+            }
+        }
+
+        // Tambah record baru
+        function addRecord(record) {
+            lateRecords.unshift(record);
+            
+            // Tambahkan guru ke daftar saran jika baru
+            addTeacherToSuggestions(record.teacher);
+            
+            // Update statistik siswa
+            const studentKey = `${record.name}-${record.class}`;
+            if (!studentStats[studentKey]) {
+                studentStats[studentKey] = {
+                    name: record.name,
+                    class: record.class,
+                    count: 0,
+                    totalLateMinutes: 0,
+                    maxLateMinutes: 0,
+                    reasons: {},
+                    teachers: {},
+                    lastDate: null
+                };
+            }
+            
+            studentStats[studentKey].count++;
+            studentStats[studentKey].totalLateMinutes += record.lateMinutes || 0;
+            studentStats[studentKey].maxLateMinutes = Math.max(
+                studentStats[studentKey].maxLateMinutes, 
+                record.lateMinutes || 0
+            );
+            
+            // Catat alasan
+            const reason = record.reason;
+            if (reason) {
+                studentStats[studentKey].reasons[reason] = (studentStats[studentKey].reasons[reason] || 0) + 1;
+            }
+            
+            // Catat guru yang mencatat
+            const teacher = record.teacher;
+            if (teacher) {
+                studentStats[studentKey].teachers[teacher] = (studentStats[studentKey].teachers[teacher] || 0) + 1;
+            }
+            
+            // Update data perbaikan
+            updateImprovementData(studentKey, record.date, record.lateMinutes || 0);
+            
+            saveData();
+            updateStatistics();
+            renderTable();
+            updateCharts();
+            updateInnovationDashboard();
+        }
+
+        // Update data perbaikan
+        function updateImprovementData(studentKey, date, lateMinutes) {
+            if (!improvementData[studentKey]) {
+                improvementData[studentKey] = {
+                    name: studentStats[studentKey]?.name || '',
+                    class: studentStats[studentKey]?.class || '',
+                    records: [],
+                    improvement: 0,
+                    trend: 'stabil'
+                };
+            }
+            
+            improvementData[studentKey].records.push({
+                date: date,
+                lateMinutes: lateMinutes,
+                timestamp: new Date().getTime()
+            });
+            
+            // Simpan hanya 10 record terakhir
+            if (improvementData[studentKey].records.length > 10) {
+                improvementData[studentKey].records = improvementData[studentKey].records.slice(-10);
+            }
+            
+            // Hitung tren perbaikan
+            if (improvementData[studentKey].records.length >= 2) {
+                const recentRecords = improvementData[studentKey].records;
+                const firstHalf = recentRecords.slice(0, Math.floor(recentRecords.length / 2));
+                const secondHalf = recentRecords.slice(Math.floor(recentRecords.length / 2));
+                
+                const firstAvg = firstHalf.reduce((sum, r) => sum + (r.lateMinutes || 0), 0) / firstHalf.length;
+                const secondAvg = secondHalf.reduce((sum, r) => sum + (r.lateMinutes || 0), 0) / secondHalf.length;
+                
+                if (secondAvg < firstAvg * 0.8) {
+                    improvementData[studentKey].trend = 'membaik';
+                    improvementData[studentKey].improvement = Math.round(((firstAvg - secondAvg) / firstAvg) * 100);
+                } else if (secondAvg > firstAvg * 1.2) {
+                    improvementData[studentKey].trend = 'memburuk';
+                    improvementData[studentKey].improvement = -Math.round(((secondAvg - firstAvg) / firstAvg) * 100);
+                } else {
+                    improvementData[studentKey].trend = 'stabil';
+                    improvementData[studentKey].improvement = 0;
+                }
+            }
+        }
+
+        // Hapus record
+        function deleteRecord(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
+                const record = lateRecords[index];
+                
+                // Update statistik siswa
+                const studentKey = `${record.name}-${record.class}`;
+                if (studentStats[studentKey]) {
+                    studentStats[studentKey].count--;
+                    studentStats[studentKey].totalLateMinutes -= record.lateMinutes || 0;
+                    
+                    if (studentStats[studentKey].count <= 0) {
+                        delete studentStats[studentKey];
+                        delete improvementData[studentKey];
+                    }
+                }
+                
+                lateRecords.splice(index, 1);
+                saveData();
+                updateStatistics();
+                renderTable();
+                updateCharts();
+                updateInnovationDashboard();
+                
+                showNotification('Data berhasil dihapus', 'success');
+            }
+        }
+
+        // Render tabel
+        function renderTable(filter = '') {
+            tableBody.innerHTML = '';
+            
+            if (lateRecords.length === 0) {
+                emptyMessage.style.display = 'block';
+                studentInfo.style.display = 'none';
+                return;
+            }
+            
+            emptyMessage.style.display = 'none';
+            
+            const filtered = lateRecords.filter(record => {
+                const searchTerm = filter.toLowerCase();
+                return (
+                    record.name.toLowerCase().includes(searchTerm) ||
+                    record.class.toLowerCase().includes(searchTerm) ||
+                    record.teacher.toLowerCase().includes(searchTerm)
+                );
+            });
+            
+            if (filtered.length === 0) {
+                emptyMessage.innerHTML = `
+                    <i class="fas fa-search" style="font-size: 3.5rem; margin-bottom: 20px;"></i>
+                    <h3 style="color: var(--gray); margin-bottom: 10px;">Tidak ditemukan</h3>
+                    <p>Tidak ada data yang cocok dengan pencarian "${filter}"</p>
+                `;
+                emptyMessage.style.display = 'block';
+                studentInfo.style.display = 'none';
+                return;
+            }
+            
+            filtered.forEach((record, index) => {
+                const row = document.createElement('tr');
+                const studentKey = `${record.name}-${record.class}`;
+                const studentStat = studentStats[studentKey];
+                const lateCount = studentStat ? studentStat.count : 1;
+                const improvement = improvementData[studentKey];
+                
+                // Tentukan warna badge
+                let badgeClass = 'badge-info';
+                if (lateCount > 5) badgeClass = 'badge-danger';
+                else if (lateCount > 2) badgeClass = 'badge-warning';
+                
+                // Tentukan warna keterlambatan
+                let lateColor = 'var(--success)';
+                let lateIcon = '✓';
+                let lateClass = 'badge-success';
+                
+                const lateMinutes = record.lateMinutes || 0;
+                if (lateMinutes > 0) {
+                    if (lateMinutes <= 15) {
+                        lateColor = 'var(--warning)';
+                        lateIcon = '⚠';
+                        lateClass = 'badge-warning';
+                    } else {
+                        lateColor = 'var(--danger)';
+                        lateIcon = '✗';
+                        lateClass = 'badge-danger';
+                    }
+                }
+                
+                // Format waktu
+                const schoolTime = record.schoolTime || formatTime(record.schoolHour || 7, record.schoolMinute || 15);
+                const studentTime = record.studentTime || formatTime(record.studentHour || 7, record.studentMinute || 30);
+                
+                row.innerHTML = `
+                    <td>
+                        <strong>${record.name}</strong>
+                        <span class="badge ${badgeClass}">
+                            ${lateCount}x
+                            ${improvement && improvement.improvement > 0 ? '↗' : improvement && improvement.improvement < 0 ? '↘' : '➡'}
+                        </span>
+                    </td>
+                    <td><strong>${record.class}</strong></td>
+                    <td>${formatDate(record.date)}</td>
+                    <td>
+                        <div style="color: var(--info); font-weight: bold;">
+                            ${record.teacher}
+                        </div>
+                        <div style="font-size: 0.9rem; color: var(--gray);">Guru Piket</div>
+                    </td>
+                    <td>
+                        <div style="color: var(--primary); font-weight: bold;">
+                            ${schoolTime}
+                        </div>
+                        <div style="font-size: 0.9rem; color: var(--gray);">Waktu Masuk</div>
+                    </td>
+                    <td>
+                        <div style="color: var(--info); font-weight: bold;">
+                            ${studentTime}
+                        </div>
+                        <div style="font-size: 0.9rem; color: var(--gray);">Waktu Datang</div>
+                    </td>
+                    <td>
+                        <div class="late-badge" style="background: ${lateColor};">
+                            ${lateMinutes === 0 ? 'Tepat Waktu' : formatLateTime(lateMinutes)}
+                        </div>
+                        <div style="margin-top: 8px;">
+                            <span class="badge ${lateClass}">
+                                ${lateIcon} ${lateMinutes}m
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <button onclick="viewDetail(${lateRecords.indexOf(record)})" class="btn" style="padding: 8px 15px; margin-right: 5px;">
+                            <i class="fas fa-eye"></i> Lihat
+                        </button>
+                        <button onclick="deleteRecord(${lateRecords.indexOf(record)})" class="btn btn-danger" style="padding: 8px 15px;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Tampilkan info siswa jika sedang mencari
+            if (filter && filtered.length > 0) {
+                const firstMatch = filtered[0];
+                const studentKey = `${firstMatch.name}-${firstMatch.class}`;
+                const stat = studentStats[studentKey];
+                const improvement = improvementData[studentKey];
+                
+                if (stat && improvement) {
+                    const avgLate = stat.count > 0 ? Math.round(stat.totalLateMinutes / stat.count) : 0;
+                    
+                    document.getElementById('student-name-display').textContent = `${stat.name} - ${stat.class}`;
+                    document.getElementById('student-late-count').innerHTML = 
+                        `Total keterlambatan: <strong>${stat.count} kali</strong>`;
+                    document.getElementById('student-trend').innerHTML = 
+                        `Tren: <span class="badge ${improvement.improvement > 0 ? 'badge-success' : improvement.improvement < 0 ? 'badge-danger' : 'badge-info'}">
+                            ${improvement.trend} (${improvement.improvement > 0 ? '+' : ''}${improvement.improvement}%)
+                        </span>`;
+                    document.getElementById('student-recommendation').innerHTML = 
+                        `Rata-rata keterlambatan: <strong>${avgLate} menit</strong>`;
+                    
+                    studentInfo.style.display = 'block';
+                }
+            } else {
+                studentInfo.style.display = 'none';
+            }
+        }
+
+        // Autocomplete untuk guru
+        function showTeacherSuggestions() {
+            const searchTerm = teacherInput.value.toLowerCase();
+            
+            if (searchTerm.length < 1) {
+                teacherSuggestions.style.display = 'none';
+                return;
+            }
+            
+            const filteredTeachers = teacherList.filter(teacher => 
+                teacher.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredTeachers.length === 0) {
+                teacherSuggestions.style.display = 'none';
+                return;
+            }
+            
+            teacherSuggestions.innerHTML = filteredTeachers.map(teacher => 
+                `<div class="teacher-suggestion" data-teacher="${teacher}">${teacher}</div>`
+            ).join('');
+            
+            teacherSuggestions.style.display = 'block';
+            
+            // Tambahkan event listener untuk setiap suggestion
+            document.querySelectorAll('.teacher-suggestion').forEach(suggestion => {
+                suggestion.addEventListener('click', function() {
+                    teacherInput.value = this.getAttribute('data-teacher');
+                    teacherSuggestions.style.display = 'none';
+                });
+            });
+        }
+
+        // Fungsi untuk dashboard inovasi
+        function generateEarlyWarnings() {
+            if (lateRecords.length === 0) {
+                showNotification('Tidak ada data untuk dianalisis', 'warning');
+                return;
+            }
+            
+            // Update progress bar
+            const totalStudents = new Set(lateRecords.map(r => `${r.name}-${r.class}`)).size;
+            const frequentLate = Object.values(studentStats).filter(stat => stat.count > 3).length;
+            const progress = totalStudents > 0 ? Math.round((frequentLate / totalStudents) * 100) : 0;
+            document.getElementById('early-warning-progress').style.width = `${progress}%`;
+            
+            // Tampilkan list siswa
+            const frequentStudents = Object.values(studentStats)
+                .filter(stat => stat.count > 3)
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 5);
+            
+            let html = '';
+            if (frequentStudents.length > 0) {
+                html = '<div style="margin-top: 15px;"><h4>Siswa dengan Keterlambatan Berulang:</h4>';
+                frequentStudents.forEach((student, index) => {
+                    const avgLate = Math.round(student.totalLateMinutes / student.count);
+                    html += `
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 10px; background: #fff3cd; border-radius: 8px;">
+                            <div>
+                                <strong>${student.name}</strong> (${student.class})
+                                <div style="font-size: 0.9rem; color: #666;">Rata-rata: ${avgLate} menit</div>
+                            </div>
+                            <span class="badge badge-warning">${student.count}x</span>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            } else {
+                html = '<p style="color: var(--success); margin-top: 15px;"><i class="fas fa-check-circle"></i> Tidak ada siswa dengan pola keterlambatan berulang</p>';
+            }
+            
+            document.getElementById('early-warning-list').innerHTML = html;
+            showNotification('Analisis pola keterlambatan berhasil', 'success');
+        }
+
+        function analyzeCauses() {
+            if (lateRecords.length === 0) {
+                showNotification('Tidak ada data untuk dianalisis', 'warning');
+                return;
+            }
+            
+            const reasonCounts = {};
+            lateRecords.forEach(record => {
+                const reason = record.reason || 'Tidak diketahui';
+                reasonCounts[reason] = (reasonCounts[reason] || 0) + 1;
+            });
+            
+            const sortedReasons = Object.entries(reasonCounts)
+                .sort((a, b) => b[1] - a[1]);
+            
+            let html = '<h4>Penyebab Utama Keterlambatan:</h4>';
+            sortedReasons.forEach(([reason, count], index) => {
+                const percentage = Math.round((count / lateRecords.length) * 100);
+                html += `
+                    <div style="margin: 10px 0; padding: 10px; background: #f0f7ff; border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span><strong>${index + 1}.</strong> ${reason}</span>
+                            <span>${count} kasus (${percentage}%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('cause-analysis').innerHTML = html;
+            showNotification('Analisis penyebab berhasil', 'success');
+        }
+
+        function generateInterventions() {
+            if (lateRecords.length === 0) {
+                showNotification('Tidak ada data untuk rekomendasi', 'warning');
+                return;
+            }
+            
+            const needIntervention = Object.values(studentStats)
+                .filter(stat => stat.count > 2)
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 5);
+            
+            let html = '<h4>Rekomendasi Intervensi:</h4>';
+            if (needIntervention.length > 0) {
+                needIntervention.forEach((student, index) => {
+                    const avgLate = Math.round(student.totalLateMinutes / student.count);
+                    let intervention = '';
+                    let interventionColor = '';
+                    
+                    if (student.count > 5) {
+                        intervention = 'Panggilan orang tua dan konseling intensif';
+                        interventionColor = 'var(--danger)';
+                    } else if (student.count > 3) {
+                        intervention = 'Konseling BK dan pembinaan khusus';
+                        interventionColor = 'var(--warning)';
+                    } else {
+                        intervention = 'Pembinaan dan monitoring harian';
+                        interventionColor = 'var(--info)';
+                    }
+                    
+                    html += `
+                        <div style="margin: 10px 0; padding: 12px; background: #e8f6ef; border-radius: 8px; border-left: 4px solid ${interventionColor};">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <div style="font-weight: bold; color: var(--primary);">${student.name} (${student.class})</div>
+                                    <div style="margin-top: 5px; font-size: 0.9rem;">${student.count} kali terlambat, rata-rata ${avgLate} menit</div>
+                                </div>
+                                <span class="badge ${student.count > 5 ? 'badge-danger' : student.count > 3 ? 'badge-warning' : 'badge-info'}">${student.count}x</span>
+                            </div>
+                            <div style="margin-top: 8px; font-weight: bold; color: ${interventionColor};">${intervention}</div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += '<p style="color: var(--success); padding: 15px; background: #e8f6ef; border-radius: 8px; text-align: center;"><i class="fas fa-check-circle"></i> Semua siswa menunjukkan kedisiplinan yang baik!</p>';
+            }
+            
+            document.getElementById('intervention-recommendations').innerHTML = html;
+            showNotification('Rekomendasi intervensi berhasil dibuat', 'success');
+        }
+
+        // Update dashboard inovasi
+        function updateInnovationDashboard() {
+            generateEarlyWarnings();
+        }
+
+        // Inisialisasi charts
+        function initCharts() {
+            // Chart Distribusi Waktu Keterlambatan
+            const lateTimeCtx = document.getElementById('lateTimeChart').getContext('2d');
+            lateTimeChart = new Chart(lateTimeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tepat Waktu', '1-15 menit', '16-30 menit', '31-60 menit', '>60 menit'],
+                    datasets: [{
+                        label: 'Jumlah Siswa',
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: [
+                            '#2ecc71',
+                            '#f39c12',
+                            '#e74c3c',
+                            '#c0392b',
+                            '#7d3c98'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Distribusi Waktu Keterlambatan' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // Chart Distribusi Alasan
+            const reasonCtx = document.getElementById('reasonChart').getContext('2d');
+            reasonChart = new Chart(reasonCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: [
+                            '#1a5f7a', '#159895', '#57C5B6', '#f39c12', '#e74c3c',
+                            '#9b59b6', '#3498db', '#2ecc71', '#e67e22', '#95a5a6'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'right' },
+                        title: { display: true, text: 'Distribusi Alasan Keterlambatan' }
+                    }
+                }
+            });
+
+            // Chart Tren Harian
+            const dailyTrendCtx = document.getElementById('dailyTrendChart').getContext('2d');
+            dailyTrendChart = new Chart(dailyTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+                    datasets: [{
+                        label: 'Rata-rata Keterlambatan (menit)',
+                        data: [0, 0, 0, 0, 0, 0],
+                        borderColor: '#1a5f7a',
+                        backgroundColor: 'rgba(26, 95, 122, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: true, text: 'Tren Keterlambatan per Hari' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // Chart Rata-rata Keterlambatan per Kelas
+            const classLateCtx = document.getElementById('classLateChart').getContext('2d');
+            classLateChart = new Chart(classLateCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Rata-rata Keterlambatan (menit)',
+                        data: [],
+                        backgroundColor: '#57C5B6',
+                        borderColor: '#159895',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Rata-rata Keterlambatan per Kelas' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        // Update charts
+        function updateCharts() {
+            if (lateRecords.length === 0) return;
+            
+            // Update late time chart
+            const lateTimeData = [0, 0, 0, 0, 0];
+            lateRecords.forEach(record => {
+                const minutes = record.lateMinutes || 0;
+                if (minutes === 0) lateTimeData[0]++;
+                else if (minutes <= 15) lateTimeData[1]++;
+                else if (minutes <= 30) lateTimeData[2]++;
+                else if (minutes <= 60) lateTimeData[3]++;
+                else lateTimeData[4]++;
+            });
+            lateTimeChart.data.datasets[0].data = lateTimeData;
+            lateTimeChart.update();
+            
+            // Update reason chart
+            const reasonCounts = {};
+            lateRecords.forEach(record => {
+                const reason = record.reason || 'Tidak diketahui';
+                reasonCounts[reason] = (reasonCounts[reason] || 0) + 1;
+            });
+            reasonChart.data.labels = Object.keys(reasonCounts);
+            reasonChart.data.datasets[0].data = Object.values(reasonCounts);
+            reasonChart.update();
+            
+            // Update daily trend chart
+            const dailyData = [0, 0, 0, 0, 0, 0];
+            const dailyCount = [0, 0, 0, 0, 0, 0];
+            
+            lateRecords.forEach(record => {
+                try {
+                    const date = new Date(record.date);
+                    const day = date.getDay(); // 0=Minggu, 1=Senin, ..., 6=Sabtu
+                    if (day >= 1 && day <= 6) { // Senin-Sabtu
+                        dailyData[day-1] += record.lateMinutes || 0;
+                        dailyCount[day-1]++;
+                    }
+                } catch (e) {
+                    // Skip invalid dates
+                }
+            });
+            
+            // Hitung rata-rata
+            for (let i = 0; i < 6; i++) {
+                dailyData[i] = dailyCount[i] > 0 ? Math.round(dailyData[i] / dailyCount[i]) : 0;
+            }
+            
+            dailyTrendChart.data.datasets[0].data = dailyData;
+            dailyTrendChart.update();
+            
+            // Update class late chart
+            const classData = {};
+            lateRecords.forEach(record => {
+                const className = record.class;
+                if (!classData[className]) {
+                    classData[className] = { total: 0, count: 0 };
+                }
+                classData[className].total += record.lateMinutes || 0;
+                classData[className].count++;
+            });
+            
+            const classLabels = [];
+            const classAverages = [];
+            
+            Object.entries(classData).forEach(([className, data]) => {
+                if (data.count > 0) {
+                    classLabels.push(className);
+                    classAverages.push(Math.round(data.total / data.count));
+                }
+            });
+            
+            // Urutkan berdasarkan rata-rata tertinggi
+            const sortedIndices = classAverages
+                .map((val, idx) => ({val, idx}))
+                .sort((a, b) => b.val - a.val)
+                .map(item => item.idx);
+            
+            const sortedLabels = sortedIndices.map(idx => classLabels[idx]);
+            const sortedAverages = sortedIndices.map(idx => classAverages[idx]);
+            
+            // Ambil 10 teratas
+            classLateChart.data.labels = sortedLabels.slice(0, 10);
+            classLateChart.data.datasets[0].data = sortedAverages.slice(0, 10);
+            classLateChart.update();
+        }
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notification-container');
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 
+                              type === 'error' ? 'fa-exclamation-circle' : 
+                              type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Hapus notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('late-date').value = formattedDate;
+            
+            // Inisialisasi
+            updateStatistics();
+            renderTable();
+            initCharts();
+            updateCharts();
+            updateInnovationDashboard();
+            
+            // Event listeners untuk update perhitungan waktu real-time
+            schoolTimeInput.addEventListener('input', updateTimeCalculation);
+            studentTimeInput.addEventListener('input', updateTimeCalculation);
+            
+            // Event listener untuk autocomplete guru
+            teacherInput.addEventListener('input', showTeacherSuggestions);
+            teacherInput.addEventListener('focus', showTeacherSuggestions);
+            
+            // Tutup suggestions saat klik di luar
+            document.addEventListener('click', function(e) {
+                if (!teacherInput.contains(e.target) && !teacherSuggestions.contains(e.target)) {
+                    teacherSuggestions.style.display = 'none';
+                }
+            });
+            
+            // Inisialisasi perhitungan waktu
+            updateTimeCalculation();
+            
+            // Form submission
+            lateForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('student-name').value.trim();
+                const studentClass = document.getElementById('student-class').value;
+                const date = document.getElementById('late-date').value;
+                const teacher = teacherInput.value.trim();
+                const schoolTimeStr = schoolTimeInput.value;
+                const studentTimeStr = studentTimeInput.value;
+                const reason = document.getElementById('reason').value;
+                const reasonDetail = document.getElementById('reason-detail').value.trim();
+                const proofFile = document.getElementById('proof').files[0];
+                
+                // Validasi
+                if (!name || !studentClass || !date || !teacher || !reason) {
+                    showNotification('Harap lengkapi semua field yang diperlukan', 'warning');
+                    return;
+                }
+                
+                // Validasi format waktu
+                if (!isValidTime(schoolTimeStr) || !isValidTime(studentTimeStr)) {
+                    showNotification('Format waktu tidak valid. Gunakan format HH:MM (contoh: 07:15)', 'error');
+                    return;
+                }
+                
+                // Parse waktu
+                const schoolTime = parseTime(schoolTimeStr);
+                const studentTime = parseTime(studentTimeStr);
+                
+                // Hitung keterlambatan
+                const lateMinutes = calculateLateMinutes(schoolTimeStr, studentTimeStr);
+                
+                // Proses file bukti
+                let proof = null;
+                if (proofFile) {
+                    if (proofFile.size > 5 * 1024 * 1024) {
+                        showNotification('Ukuran file terlalu besar. Maksimal 5MB.', 'error');
+                        return;
+                    }
+                    
+                    try {
+                        proof = await new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onload = (e) => resolve(e.target.result);
+                            reader.onerror = reject;
+                            reader.readAsDataURL(proofFile);
+                        });
+                    } catch (error) {
+                        console.error('Error processing file:', error);
+                        showNotification('Gagal memproses file bukti', 'error');
+                    }
+                }
+                
+                // Buat record
+                const record = {
+                    id: Date.now(),
+                    name,
+                    class: studentClass,
+                    date,
+                    teacher,
+                    schoolHour: schoolTime.hours,
+                    schoolMinute: schoolTime.minutes,
+                    studentHour: studentTime.hours,
+                    studentMinute: studentTime.minutes,
+                    schoolTime: schoolTimeStr,
+                    studentTime: studentTimeStr,
+                    lateMinutes,
+                    reason,
+                    reasonDetail,
+                    proof,
+                    timestamp: new Date().toISOString()
+                };
+                
+                addRecord(record);
+                
+                // Reset form
+                document.getElementById('student-name').value = '';
+                document.getElementById('student-class').value = '';
+                document.getElementById('late-date').value = formattedDate;
+                teacherInput.value = '';
+                document.getElementById('reason').value = '';
+                document.getElementById('reason-detail').value = '';
+                document.getElementById('file-name').textContent = 'Maksimal 5MB. Format: JPG, PNG';
+                document.getElementById('proof').value = '';
+                
+                // Reset waktu siswa ke default
+                schoolTimeInput.value = '07:15';
+                studentTimeInput.value = '07:30';
+                updateTimeCalculation();
+                
+                showNotification(`Data ${name} berhasil disimpan! Keterlambatan: ${formatLateTime(lateMinutes)}`, 'success');
+            });
+            
+            // Pencarian
+            searchInput.addEventListener('input', function() {
+                renderTable(this.value);
+            });
+            
+            // Reset form
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                lateForm.reset();
+                document.getElementById('late-date').value = formattedDate;
+                document.getElementById('file-name').textContent = 'Maksimal 5MB. Format: JPG, PNG';
+                
+                // Set waktu default
+                schoolTimeInput.value = '07:15';
+                studentTimeInput.value = '07:30';
+                teacherInput.value = '';
+                updateTimeCalculation();
+            });
+            
+            // Ekspor laporan
+            document.getElementById('export-btn').addEventListener('click', function() {
+                if (lateRecords.length === 0) {
+                    showNotification('Tidak ada data untuk diekspor', 'warning');
+                    return;
+                }
+                showNotification('Fitur ekspor laporan sedang dikembangkan', 'info');
+            });
+            
+            // Buat laporan bulanan
+            document.getElementById('generate-report').addEventListener('click', function() {
+                if (lateRecords.length === 0) {
+                    showNotification('Tidak ada data untuk laporan', 'warning');
+                    return;
+                }
+                showNotification('Fitur laporan bulanan sedang dikembangkan', 'info');
+            });
+            
+            // Hapus data lama
+            document.getElementById('clear-btn').addEventListener('click', function() {
+                if (lateRecords.length === 0) {
+                    showNotification('Tidak ada data untuk dihapus', 'warning');
+                    return;
+                }
+                
+                if (confirm('Apakah Anda yakin ingin menghapus SEMUA data? Tindakan ini tidak dapat dibatalkan.')) {
+                    localStorage.clear();
+                    lateRecords = [];
+                    studentStats = {};
+                    improvementData = {};
+                    teacherList = [
+                        "Bu Sari, S.Pd.",
+                        "Pak Budi, M.Pd.",
+                        "Bu Rina, S.Pd.",
+                        "Pak Agus, M.Pd.",
+                        "Bu Dewi, S.Pd.",
+                        "Pak Joko, M.Pd.",
+                        "Bu Maya, S.Pd.",
+                        "Pak Rudi, S.Pd."
+                    ];
+                    
+                    updateStatistics();
+                    renderTable();
+                    updateCharts();
+                    updateInnovationDashboard();
+                    
+                    showNotification('Semua data berhasil dihapus', 'success');
+                }
+            });
+            
+            // File input change
+            document.getElementById('proof').addEventListener('change', function() {
+                const fileName = this.files[0]?.name || 'Tidak ada file dipilih';
+                document.getElementById('file-name').textContent = fileName;
+            });
+            
+            // Modal close
+            document.querySelectorAll('.close-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.getElementById('detail-modal').style.display = 'none';
+                    document.getElementById('report-modal').style.display = 'none';
+                });
+            });
+            
+            // Close modal ketika klik di luar
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('detail-modal')) {
+                    document.getElementById('detail-modal').style.display = 'none';
+                }
+                if (e.target === document.getElementById('report-modal')) {
+                    document.getElementById('report-modal').style.display = 'none';
+                }
+            });
+        });
+
+        // Fungsi untuk menutup modal laporan
+        window.closeReportModal = function() {
+            document.getElementById('report-modal').style.display = 'none';
+        };
+
+        // Fungsi untuk analisis siswa
+        window.showStudentAnalysis = function() {
+            const searchValue = searchInput.value;
+            if (!searchValue) {
+                showNotification('Harap masukkan nama siswa terlebih dahulu', 'warning');
+                return;
+            }
+            
+            const studentKey = Object.keys(studentStats).find(key => 
+                key.toLowerCase().includes(searchValue.toLowerCase())
+            );
+            
+            if (!studentKey) {
+                showNotification('Siswa tidak ditemukan', 'error');
+                return;
+            }
+            
+            const index = lateRecords.findIndex(r => `${r.name}-${r.class}` === studentKey);
+            if (index !== -1) {
+                viewDetail(index);
+            }
+        };
+
+        // Fungsi untuk melihat detail
+        window.viewDetail = function(index) {
+            if (index < 0 || index >= lateRecords.length) {
+                showNotification('Data tidak ditemukan', 'error');
+                return;
+            }
+            
+            const record = lateRecords[index];
+            const studentKey = `${record.name}-${record.class}`;
+            const stat = studentStats[studentKey];
+            const improvement = improvementData[studentKey];
+            
+            let html = `
+                <div style="background: #f8fbfe; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Detail Keterlambatan</h3>
+                    <div class="row">
+                        <div>
+                            <p><strong>Nama Siswa:</strong> ${record.name}</p>
+                            <p><strong>Kelas:</strong> ${record.class}</p>
+                            <p><strong>Tanggal:</strong> ${formatFullDate(record.date)}</p>
+                        </div>
+                        <div>
+                            <p><strong>Guru Piket:</strong> ${record.teacher}</p>
+                            <p><strong>Waktu Masuk:</strong> ${record.schoolTime || formatTime(record.schoolHour || 7, record.schoolMinute || 15)}</p>
+                            <p><strong>Waktu Datang:</strong> ${record.studentTime || formatTime(record.studentHour || 7, record.studentMinute || 30)}</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div class="late-badge" style="background: ${record.lateMinutes === 0 ? 'var(--success)' : record.lateMinutes <= 15 ? 'var(--warning)' : 'var(--danger)'};">
+                            ${record.lateMinutes === 0 ? 'Tepat Waktu' : formatLateTime(record.lateMinutes || 0)}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            if (stat) {
+                const avgLate = stat.count > 0 ? Math.round(stat.totalLateMinutes / stat.count) : 0;
+                const maxLate = stat.maxLateMinutes || 0;
+                
+                html += `
+                    <div style="background: #e8f6ef; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Statistik Siswa</h3>
+                        <div class="row">
+                            <div>
+                                <p><strong>Total Keterlambatan:</strong> ${stat.count} kali</p>
+                                <p><strong>Rata-rata Keterlambatan:</strong> ${avgLate} menit</p>
+                                <p><strong>Keterlambatan Tertinggi:</strong> ${formatLateTime(maxLate)}</p>
+                            </div>
+                            <div>
+                                <p><strong>Tren Perbaikan:</strong> <span class="badge ${improvement && improvement.improvement > 0 ? 'badge-success' : improvement && improvement.improvement < 0 ? 'badge-danger' : 'badge-info'}">
+                                    ${improvement ? improvement.trend : 'stabil'} (${improvement ? (improvement.improvement > 0 ? '+' : '') + improvement.improvement + '%' : '0%'})
+                                </span></p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Alasan Keterlambatan</h3>
+                    <p><strong>Alasan:</strong> ${record.reason || 'Tidak diketahui'}</p>
+                    ${record.reasonDetail ? `<p><strong>Detail:</strong> ${record.reasonDetail}</p>` : ''}
+                </div>
+            `;
+            
+            document.getElementById('modal-content').innerHTML = html;
+            document.getElementById('detail-modal').style.display = 'flex';
+        };
+
+        // Export functions to window
+        window.generateEarlyWarnings = generateEarlyWarnings;
+        window.analyzeCauses = analyzeCauses;
+        window.generateInterventions = generateInterventions;
+        window.deleteRecord = deleteRecord;
+        window.viewDetail = viewDetail;
+    </script>
+</body>
+</html>
